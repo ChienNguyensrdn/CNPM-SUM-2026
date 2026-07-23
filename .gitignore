@@ -154,3 +154,5 @@ vite.config.ts.timestamp-*
 *.blg
 *.fdb_latexmk
 *.fls
+*.config
+*.log
