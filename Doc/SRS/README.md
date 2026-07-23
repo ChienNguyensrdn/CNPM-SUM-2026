@@ -1,12 +1,65 @@
-### Description
-A ready-to-edit LaTeX template for book-style compilations.
+# Hướng dẫn sử dụng LaTeX cho thư mục SRS
 
-### Notes
-* If you are planning to write a book-length compilation in LaTeX, then feel free to use **book-template.tex** file from this repo.
+Thư mục này chứa tài liệu yêu cầu phần mềm (SRS) được viết bằng LaTeX và được build thành file PDF.
 
-* For the look-and-feel of final output/book, see [this PDF file](https://github.com/amberj/latex-book-template/raw/master/book-template.pdf). To be able to generate this PDF (and other output formats such as DVI), make sure you have TeX and LaTeX macro package installed. Change the current working directory to the directory containing **book-template.tex** and then use TeX/LaTeX tools to generate the output file. For more details, GIYF (i.e. Google Is Your Friend).
+## 1. Mục đích
 
-### Useful resources
-* If you are new to LaTeX, I'll strongly recommend that you use [Gummi](http://gummi.midnightcoding.org/) and [LaTeXila](http://projects.gnome.org/latexila/) LaTeX editors together to edit LaTeX files. I especially like the "[Live Preview](http://dev.midnightcoding.org/attachments/download/241/gummi060-1.png)" option of [Gummi](http://gummi.midnightcoding.org/) which shows the PDF preview in real-time (correspoding to the LaTeX source edits made by the user).
-* [Books about TeX and Friends](http://www.tug.org/books/) webpage on _TeX Users Group_ website.
-* Free, community driven Q&A for users of TeX, LaTeX, ConTeXt, and related typesetting systems (part of the Stack Exchange network of Q&A websites): [http://tex.stackexchange.com/](http://tex.stackexchange.com/)
+- Quản lý nội dung tài liệu theo cấu trúc source rõ ràng.
+- Biên dịch sang PDF để xem trước và nộp báo cáo.
+- Tách nội dung từng chương thành các file `.tex` riêng, dễ bảo trì.
+
+## 2. Cấu trúc source
+
+Các file chính trong thư mục:
+
+- `main.tex` : file khởi đầu của tài liệu, định nghĩa class, package và cấu trúc tổng thể.
+- `Introduction.tex` : file chứa nội dung chương giới thiệu được nhúng vào `main.tex` bằng lệnh `\input{Introduction.tex}`.
+- `main.pdf` : file PDF kết quả sau khi biên dịch.
+- `main.aux`, `main.toc`, `main.lof`, `main.lot`, `main.out` : file phụ sinh ra trong quá trình biên dịch.
+
+## 3. Luồng chính (main flow)
+
+Luồng làm việc chuẩn của dự án này là:
+
+1. Chỉnh sửa nội dung trong `main.tex` hoặc các file `*.tex` thành phần.
+2. Nếu thêm chương mới, dùng `\input{...}` trong `main.tex` để nhúng file đó.
+3. Biên dịch file `main.tex` bằng LaTeX engine.
+4. Build lại 1-2 lần để cập nhật mục lục, danh sách hình, danh sách bảng và tham chiếu nội bộ.
+
+## 4. Cách biên dịch
+
+Trong môi trường có LaTeX đã cài đặt, chạy lệnh sau trong thư mục `Doc/SRS`:
+
+```bash
+pdflatex -interaction=nonstopmode -synctex=1 main.tex
+```
+
+Nếu cần cập nhật mục lục và danh sách hình/bảng, chạy lại:
+
+```bash
+pdflatex -interaction=nonstopmode -synctex=1 main.tex
+pdflatex -interaction=nonstopmode -synctex=1 main.tex
+```
+
+## 5. Quy ước khi thêm nội dung
+
+- Chỉ chỉnh sửa đúng file `.tex` tương ứng với phần đang làm.
+- Không nên sửa trực tiếp file PDF để chỉnh nội dung.
+- Nếu muốn thêm một chương mới, hãy tạo file `.tex` mới rồi `\input` vào `main.tex`.
+- Nên giữ tên file ngắn, rõ nghĩa và thống nhất với cấu trúc tài liệu.
+
+## 6. Gợi ý công cụ
+
+Có thể dùng:
+
+- VS Code + LaTeX Workshop
+- TeX Live / MiKTeX
+- Overleaf nếu cần làm việc cộng tác trực tuyến
+
+## 7. Kết quả mong đợi
+
+Sau khi biên dịch thành công, bạn sẽ nhận được file PDF cuối cùng ở:
+
+- `main.pdf`
+
+Đây là tài liệu chính để rà soát và nộp cho dự án.
