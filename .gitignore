@@ -156,3 +156,26 @@ vite.config.ts.timestamp-*
 *.fls
 *.config
 *.log
+
+# macOS / editor noise
+.DS_Store
+.vscode/
+.idea/
+
+# .NET build outputs
+bin/
+obj/
+*.user
+*.suo
+*.rsuser
+*.pdb
+*.dll
+
+# Flutter / Dart generated files
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
