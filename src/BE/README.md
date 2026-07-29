@@ -17,3 +17,21 @@ This folder contains the backend skeleton for the CNPM SUM 2026 project using:
 ## Runtime configuration
 
 Use the existing `database.config` file and add environment values in `appsettings.json` or `User Secrets`.
+
+## Unit tests
+
+Run the backend test suite with:
+
+```bash
+dotnet test CNPM.SUM.2026.sln
+```
+
+## Postman collection
+
+Import the collection from:
+
+- `postman/CNPM-SUM-2026.postman_collection.json`
+
+It currently includes a health check request for:
+
+- `GET /api/health`
