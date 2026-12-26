@@ -1,0 +1,21 @@
+- name: SonarQube Report
+  # You may pin to the exact commit or the version.
+  # uses: S1riU5/sonarqube-quality-gate-action@52da1858e021bace3b87ec197d9a64745edec5ea
+  uses: S1riU5/sonarqube-quality-gate-action@v0.0.1
+  with:
+    # SonarQube project key
+    sonar-project-key: 
+    # SonarQube server URL
+    sonar-host-url: 
+    # SonarQube token for retrieving quality gate result
+    sonar-token: 
+    # GitHub Token for commenting on the pull request - not required if `disable-pr-comment` is set to `true`
+    github-token: # optional
+    # Disable commenting result on the pull request
+    disable-pr-comment: # optional, default is false
+    # Set the action status to failed when quality gate status is `ERROR`
+    fail-on-quality-gate-error: # optional, default is false
+    # Branch name to retrieve the quality gate result, mutually exclusive with `pull-request` input
+    branch: # optional
+    # Pull request id to retrieve the quality gate result, mutually exclusive with `branch` input
+    pull-request: # optional
